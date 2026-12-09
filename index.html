@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build the Lord's House</title>
+<meta name="claude:search" content="A friendly scripture quiz game for this week's Come, Follow Me lesson on Haggai and Zechariah. Each answer adds a layer to a drawn temple until it is complete. It includes a short, simple reading guide with links to each chapter, big buttons, a read-aloud option and a WhatsApp share button. Similar to a Bible trivia game or a Sunday school quiz.">
+<meta property="og:title" content="Build the Lord's House – Come, Follow Me Quiz">
+<meta property="og:description" content="8 quick questions on Haggai & Zechariah. No login, no download. About 3 minutes.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, kind, plain words, for all ages including older members
+   IDEA: Haggai's call to rebuild the temple — every answer lays a layer of stone
+   PICTURE: a temple drawn in SVG that grows as you answer, topped with "Holiness to the Lord"
+   COLOUR and TYPE: sky blue ground, limestone stones, gold for right answers; Lexend, large and readable
+   LAYOUT: one column, one question per screen, big tap targets */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a26);--ink:light-dark(#14202c,#eef2f6);--soft:light-dark(#4b5a68,#a9b6c3);--sky:light-dark(#2f6fb0,#1d4f82);--sky2:light-dark(#e7f0fa,#162a3f);--stone:light-dark(#d8ccb4,#8f8470);--gold:#d9a21b;--ok:light-dark(#1f7a3a,#5fd38a);--no:light-dark(#b3261e,#ff8a80);--card:light-dark(#f4f7fb,#172433);--line:light-dark(#d5dee8,#2a3b4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:17px}html.big{font-size:21px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+a{color:var(--sky)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+.btn{display:block;width:100%;min-height:58px;border:0;border-radius:14px;padding:14px 18px;font-size:1.1rem;font-weight:600;text-align:center;text-decoration:none}
+.main{background:var(--sky);color:#fff}.alt{background:var(--sky2);color:var(--ink);border:2px solid var(--line)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px;max-width:680px;margin:0 auto}
+.top b{font-size:.9rem;color:var(--soft);font-weight:600}
+.tools{display:flex;gap:8px}
+.tools button{min-width:48px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+</style>
+<div class="top">
+  <b>Come, Follow Me · Dec 7–13</b>
+  <div class="tools">
+    <button id="bigBtn" aria-label="Make text bigger">A+</button>
+    <button id="homeBtn" aria-label="Go to start">⌂</button>
+  </div>
+</div>
+
+<style>
+.sky{background:linear-gradient(var(--sky),light-dark(#6aa4dc,#2c6699));padding:18px 0 0}
+.temple{display:block;width:100%;max-width:360px;height:auto;margin:0 auto}
+.lay{transition:fill .5s,opacity .5s}
+.ground{background:light-dark(#7d9b4a,#41582a);height:14px}
+</style>
+<div class="sky"><svg class="temple" id="temple" viewBox="0 0 300 230" role="img" aria-label="A temple that is built one layer for each answer"></svg></div>
+<div class="ground"></div>
+
+<style>
+.screen{padding:26px 0 40px}
+.lead{font-size:1.1rem;color:var(--soft)}
+.safe{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0;font-size:.95rem}
+.stack{display:grid;gap:12px;margin-top:18px}
+</style>
+<section id="start" class="screen wrap">
+  <h1>Build the Lord's House</h1>
+  <p class="lead">In Haggai, the people stopped building the temple. The Lord told them: <b>"Consider your ways."</b> Answer 8 short questions. Each answer adds a layer to the temple.</p>
+  <div class="safe">✓ No login &nbsp; ✓ No download &nbsp; ✓ No personal details<br>About 3 minutes. Read first, or play first, it's up to you.</div>
+  <div class="stack">
+    <button class="btn main" id="playBtn">▶ Start the quiz</button>
+    <button class="btn alt" id="readBtn">📖 Read a 5-minute summary first</button>
+  </div>
+</section>
+
+<style>
+.part{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.part h3{font-size:1.2rem}
+.ref{display:inline-block;font-size:.85rem;font-weight:600;color:var(--sky);background:var(--sky2);border-radius:8px;padding:2px 10px;margin-bottom:8px}
+.part ul{padding-left:1.2em;margin:.4em 0}
+.part li{margin:.3em 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.row a{font-weight:600}
+.done{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600}
+.done input{width:24px;height:24px;accent-color:var(--ok)}
+.say{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;font-weight:600}
+</style>
+<section id="read" class="screen wrap hide">
+  <h2>This week in 5 short parts</h2>
+  <p class="lead">Read one part, or all five. Tap a link to open the full chapter in Gospel Library.</p>
+  <div id="parts"></div>
+  <div class="stack"><button class="btn main" id="playBtn2">▶ I'm ready, start the quiz</button></div>
+</section>
+
+<style>
+.prog{height:12px;background:var(--sky2);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.qn{font-size:.95rem;color:var(--soft);font-weight:600}
+.q{font-size:1.35rem;font-weight:600;margin:6px 0 4px}
+.opts{display:grid;gap:12px;margin:18px 0}
+.opt{min-height:64px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink);padding:12px 16px;font-size:1.08rem;text-align:left;display:flex;gap:12px;align-items:center}
+.opt span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sky2);display:grid;place-items:center;font-weight:700}
+.opt.right{border-color:var(--ok);background:light-dark(#e6f4ea,#173a25)}
+.opt.wrong{border-color:var(--no);background:light-dark(#fbe9e7,#3d1c1a)}
+.opt:disabled{cursor:default}
+.fb{border-radius:16px;padding:16px 18px;border:3px solid var(--line);background:var(--card)}
+.fb h3{font-size:1.2rem}
+.fb.good h3{color:var(--ok)}.fb.bad h3{color:var(--no)}
+blockquote{margin:10px 0;padding:10px 14px;border-left:5px solid var(--gold);background:var(--bg);border-radius:6px;font-style:italic}
+</style>
+<section id="quiz" class="screen wrap hide">
+  <div class="prog"><i id="bar"></i></div>
+  <div class="qn" id="qn"></div>
+  <div class="q" id="qtext"></div>
+  <div class="row"><button class="say" id="sayQ">🔊 Listen</button><span class="qn" id="qref"></span></div>
+  <div class="opts" id="opts"></div>
+  <div class="fb hide" id="fb"></div>
+  <div class="stack"><button class="btn main hide" id="nextBtn">Next →</button></div>
+</section>
+
+<style>
+.score{font-size:clamp(2.6rem,10vw,3.6rem);font-weight:700;color:var(--gold);line-height:1}
+.think{background:var(--sky2);border-radius:16px;padding:16px 18px;margin:18px 0}
+.miss a{font-weight:600}
+</style>
+<section id="end" class="screen wrap hide">
+  <h2 id="endTitle">The temple is built!</h2>
+  <div class="score" id="score"></div>
+  <p class="lead" id="endMsg"></p>
+  <div class="think"><b>Think about this before Sunday:</b><br>Zechariah 14:20 says even the bells on horses will say "Holiness to the Lord." What everyday thing in your life (your phone, your work, your kitchen) could you make holy this week?</div>
+  <div id="miss" class="miss"></div>
+  <div class="stack">
+    <a class="btn main" id="waBtn" href="#" target="_blank" rel="noopener">Share my score on WhatsApp</a>
+    <button class="btn alt" id="copyBtn">Copy the quiz link</button>
+    <button class="btn alt" id="readBtn2">📖 Read the summary</button>
+    <button class="btn alt" id="againBtn">↺ Play again</button>
+  </div>
+</section>
+
+<style>
+footer{padding:20px 18px 34px;text-align:center;font-size:.85rem;color:var(--soft)}
+</style>
+<footer class="wrap">Scriptures quoted from the King James Version. Study the full lesson in the <a href="https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/50?lang=eng" target="_blank" rel="noopener">Come, Follow Me manual</a>.</footer>
+
+<script>
+{
+/* Put your final link here once it is on GitHub Pages, e.g. "https://geek-ke.github.io/cfm-quiz/" */
+const SHARE_URL = "";
+const GL = "https://www.churchofjesuschrist.org/study/scriptures/ot/";
+
+const parts = [
+  {t:"Put the Lord first", r:"Haggai 1", u:"hag/1", p:[
+    "The Jews came home from Babylon. They built nice houses for themselves, but they left the temple unfinished.",
+    "Their work gave little reward, like putting money \"into a bag with holes\" (verse 6).",
+    "The Lord said: <b>\"Consider your ways\"</b> (verse 5). The people listened and started building again."]},
+  {t:"Be strong and work", r:"Haggai 2", u:"hag/2", p:[
+    "The new temple looked small next to Solomon's great temple. Some people felt sad.",
+    "Three times the Lord said <b>\"be strong\"</b>, and added: \"work: for I am with you\" (verse 4).",
+    "He promised the glory of this house would be greater, and He would give peace there (verse 9)."]},
+  {t:"Visions of hope", r:"Zechariah 1–4", u:"zech/1", p:[
+    "<b>\"Turn ye unto me … and I will turn unto you\"</b> (1:3).",
+    "The high priest Joshua's dirty clothes were taken away and he was given clean ones. The Lord takes away our sins (3:4).",
+    "<b>\"Not by might, nor by power, but by my spirit\"</b> (4:6). Small beginnings matter (4:10)."]},
+  {t:"True worship is how we treat people", r:"Zechariah 7–8", u:"zech/7", p:[
+    "Fasting means little if we are unkind.",
+    "Show mercy. Care for the widow, the child with no father, the stranger and the poor (7:9–10).",
+    "Speak the truth to your neighbour (8:16)."]},
+  {t:"Prophecies about Jesus Christ", r:"Zechariah 9–14", u:"zech/9", p:[
+    "The King comes \"lowly, and riding upon an ass\" (9:9). Jesus did this when He entered Jerusalem.",
+    "\"Thirty pieces of silver\" (11:12), and \"wounds in thine hands\" (13:6).",
+    "At His Second Coming, He will stand on the Mount of Olives (14:4), and even horse bells will say <b>\"Holiness unto the Lord\"</b> (14:20)."]}
+];
+
+const Q = [
+  {q:"While the Lord's house lay unfinished, what were the people doing?", r:"Haggai 1:4", u:"hag/1",
+   o:["Fighting a war against Egypt","Living in their own fine houses","Travelling back to Babylon"], a:1,
+   v:"Is it time for you, O ye, to dwell in your cieled houses, and this house lie waste?",
+   e:"They cared for their own homes first. The Lord asked them to put His house first."},
+  {q:"Fill in the blank: \"Now therefore thus saith the LORD of hosts; ______ your ways.\"", r:"Haggai 1:5", u:"hag/1",
+   o:["Consider","Change","Remember"], a:0,
+   v:"Now therefore thus saith the LORD of hosts; Consider your ways.",
+   e:"To \"consider\" means to stop and think carefully. Where am I putting my time and money?"},
+  {q:"The people earned wages \"to put it into a bag with holes.\" What does this mean?", r:"Haggai 1:6", u:"hag/1",
+   o:["Thieves were stealing their money","Their bags were old and cheap","Their work brought little blessing because they put the Lord last"], a:2,
+   v:"Ye have sown much, and bring in little … and he that earneth wages earneth wages to put it into a bag with holes.",
+   e:"When we put God last, our effort can feel empty. When we put Him first, He blesses our work."},
+  {q:"What did the Lord tell the people when they felt their temple was too small?", r:"Haggai 2:4", u:"hag/2",
+   o:["Stop building and rest","Be strong and work, for I am with you","Wait for a richer king"], a:1,
+   v:"Yet now be strong … and be strong, all ye people of the land, saith the LORD, and work: for I am with you, saith the LORD of hosts.",
+   e:"The Lord does not ask for a perfect result. He asks us to keep working, and He promises to be with us."},
+  {q:"In Zechariah's vision, the high priest's dirty clothes are taken away and he gets clean ones. What does this teach?", r:"Zechariah 3:4", u:"zech/3",
+   o:["The Lord can take away our sins","Priests must buy new clothes each year","Clothes are more important than words"], a:0,
+   v:"Take away the filthy garments from him. And unto him he said, Behold, I have caused thine iniquity to pass from thee.",
+   e:"Through Jesus Christ, our sins can be taken away, like changing dirty clothes for clean ones."},
+  {q:"Fill in the blank: \"Not by might, nor by power, but by my ______, saith the LORD of hosts.\"", r:"Zechariah 4:6", u:"zech/4",
+   o:["word","spirit","people"], a:1,
+   v:"Not by might, nor by power, but by my spirit, saith the LORD of hosts.",
+   e:"The temple would not be finished by strength or money alone, but by the help of the Spirit. The same is true for us."},
+  {q:"Zechariah saw the King coming to Jerusalem. How was He travelling?", r:"Zechariah 9:9", u:"zech/9",
+   o:["In a golden chariot","On a great war horse","Lowly, riding on a donkey (an ass)"], a:2,
+   v:"Behold, thy King cometh unto thee: he is just, and having salvation; lowly, and riding upon an ass.",
+   e:"About 500 years later, Jesus rode into Jerusalem on a donkey. This prophecy was about Him."},
+  {q:"Where will the words \"HOLINESS UNTO THE LORD\" be written in that day?", r:"Zechariah 14:20", u:"zech/14",
+   o:["On the bells of the horses","On the soldiers' swords","Only on the temple doors"], a:0,
+   v:"In that day shall there be upon the bells of the horses, HOLINESS UNTO THE LORD.",
+   e:"Even ordinary things will be holy. We can make everyday life holy, not just Sunday."}
+];
+
+const $ = id => document.getElementById(id);
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let idx = 0, results = [];
+let readDone = store.get("cfm50read") || [];
+
+/* temple: 8 layers, bottom to top */
+const LAYERS = [
+  '<rect x="40" y="200" width="220" height="16" rx="2"/>',
+  '<rect x="55" y="180" width="190" height="20"/>',
+  '<rect x="55" y="158" width="190" height="22"/>',
+  '<path d="M55 136h190v22H55z M140 158v-14a10 10 0 0 1 20 0v14z" fill-rule="evenodd"/>',
+  '<rect x="55" y="114" width="190" height="22"/>',
+  '<path d="M45 114 150 66 255 114z"/>',
+  '<rect x="128" y="34" width="44" height="32"/><path d="M128 34 150 14 172 34z"/>',
+  '<rect x="148" y="0" width="4" height="14"/><circle cx="150" cy="2" r="4"/>'
+];
+function drawTemple(done){
+  const s = $("temple");
+  let h = LAYERS.map((p,i)=>{
+    const st = results[i];
+    const fill = st===undefined ? "none" : (st ? "var(--gold)" : "var(--stone)");
+    const op = st===undefined ? .55 : 1;
+    return `<g class="lay" fill="${fill}" stroke="#fff" stroke-width="1.5" stroke-dasharray="${st===undefined?'4 4':'0'}" opacity="${op}">${p}</g>`;
+  }).join("");
+  h += '<g stroke="rgba(0,0,0,.18)" stroke-width="1">' + [70,100,130,170,200,230].map(x=>`<line x1="${x}" y1="114" x2="${x}" y2="200"/>`).join("") + '</g>';
+  if(done) h += '<text x="150" y="98" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="11" fill="#14202c">HOLINESS TO THE LORD</text>';
+  s.innerHTML = h;
+}
+
+function show(id){
+  ["start","read","quiz","end"].forEach(x=>$(x).classList.toggle("hide", x!==id));
+  window.scrollTo({top:0});
+  try{speechSynthesis.cancel()}catch(e){}
+}
+
+function speak(t){
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;u.lang="en";speechSynthesis.speak(u)}catch(e){}
+}
+const canSpeak = "speechSynthesis" in window;
+const strip = h => h.replace(/<[^>]+>/g,"");
+
+function renderParts(){
+  $("parts").innerHTML = parts.map((p,i)=>`
+    <div class="part">
+      <span class="ref">${p.r}</span>
+      <h3>${i+1}. ${p.t}</h3>
+      <ul>${p.p.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <div class="row">
+        <a href="${GL+p.u}?lang=eng" target="_blank" rel="noopener">Read ${p.r} →</a>
+        ${canSpeak?`<button class="say" data-say="${i}">🔊 Listen</button>`:""}
+        <label class="done"><input type="checkbox" data-done="${i}" ${readDone.includes(i)?"checked":""}> I read this</label>
+      </div>
+    </div>`).join("");
+}
+$("parts").addEventListener("click", e=>{
+  const b = e.target.closest("[data-say]");
+  if(b){const p=parts[+b.dataset.say];speak(p.t+". "+strip(p.p.join(" ")))}
+});
+$("parts").addEventListener("change", e=>{
+  const i = +e.target.dataset.done;
+  readDone = e.target.checked ? [...new Set([...readDone,i])] : readDone.filter(x=>x!==i);
+  store.set("cfm50read", readDone);
+});
+
+function renderQ(){
+  const q = Q[idx];
+  $("bar").style.width = (idx/Q.length*100)+"%";
+  $("qn").textContent = `Question ${idx+1} of ${Q.length}`;
+  $("qtext").textContent = q.q;
+  $("qref").textContent = "Hint: " + q.r;
+  $("opts").innerHTML = q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${"ABC"[i]}</span>${o}</button>`).join("");
+  $("fb").classList.add("hide");
+  $("nextBtn").classList.add("hide");
+}
+$("opts").addEventListener("click", e=>{
+  const b = e.target.closest(".opt"); if(!b || b.disabled) return;
+  const q = Q[idx], pick = +b.dataset.i, ok = pick===q.a;
+  results[idx] = ok;
+  [...$("opts").children].forEach((c,i)=>{c.disabled=true;if(i===q.a)c.classList.add("right");else if(i===pick)c.classList.add("wrong")});
+  const fb = $("fb");
+  fb.className = "fb " + (ok?"good":"bad");
+  fb.innerHTML = `<h3>${ok?"✓ Correct! A golden stone is added.":"Not quite. The right answer is "+"ABC"[q.a]+"."}</h3>
+    <blockquote>"${q.v}" <br><b>— ${q.r}</b></blockquote>
+    <p>${q.e}</p>
+    <a href="${GL+q.u}?lang=eng" target="_blank" rel="noopener">Read the whole chapter →</a>`;
+  $("nextBtn").textContent = idx===Q.length-1 ? "See my temple →" : "Next →";
+  $("nextBtn").classList.remove("hide");
+  drawTemple(false);
+  fb.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("nextBtn").addEventListener("click", ()=>{
+  idx++;
+  if(idx<Q.length){renderQ();window.scrollTo({top:0})} else finish();
+});
+$("sayQ").addEventListener("click", ()=>{const q=Q[idx];speak(q.q+" "+q.o.map((o,i)=>"ABC"[i]+". "+o).join(". "))});
+if(!canSpeak) $("sayQ").classList.add("hide");
+
+function link(){return SHARE_URL || location.href.split("#")[0]}
+function finish(){
+  const n = results.filter(Boolean).length;
+  drawTemple(true);
+  $("bar").style.width = "100%";
+  $("score").textContent = `${n} / ${Q.length}`;
+  $("endTitle").textContent = n===Q.length ? "Perfect! A golden temple!" : "The temple is built!";
+  $("endMsg").textContent = n>=6 ? "Wonderful. You know this week's lesson well. Bring your answers to Sunday School!" :
+    n>=3 ? "Good effort! Read the parts below and try again. You will get them." :
+    "Every builder starts small (Zechariah 4:10). Read the summary and try again.";
+  const missed = Q.map((q,i)=>results[i]?null:q).filter(Boolean);
+  $("miss").innerHTML = missed.length ? `<b>Read the verses you missed:</b><ul>${missed.map(q=>`<li><a href="${GL+q.u}?lang=eng" target="_blank" rel="noopener">${q.r}</a></li>`).join("")}</ul>` : "";
+  const msg = `I scored ${n}/${Q.length} and built the temple in this week's Come, Follow Me quiz (Haggai & Zechariah)! 🏛️ Can you beat me? No login needed: ${link()}`;
+  $("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+  show("end");
+}
+
+function start(){idx=0;results=[];drawTemple(false);renderQ();show("quiz")}
+$("playBtn").addEventListener("click", start);
+$("playBtn2").addEventListener("click", start);
+$("againBtn").addEventListener("click", start);
+$("readBtn").addEventListener("click", ()=>show("read"));
+$("readBtn2").addEventListener("click", ()=>show("read"));
+$("homeBtn").addEventListener("click", ()=>{results=[];drawTemple(false);show("start")});
+$("copyBtn").addEventListener("click", async ()=>{
+  try{await navigator.clipboard.writeText(link());$("copyBtn").textContent="✓ Link copied"}catch(e){$("copyBtn").textContent=link()}
+});
+$("bigBtn").addEventListener("click", ()=>{
+  const on = document.documentElement.classList.toggle("big");
+  $("bigBtn").textContent = on ? "A−" : "A+";
+  store.set("cfmBig", on);
+});
+if(store.get("cfmBig")){document.documentElement.classList.add("big");$("bigBtn").textContent="A−"}
+
+renderParts();
+drawTemple(false);
+}
+</script>
+</body>
+</html>
