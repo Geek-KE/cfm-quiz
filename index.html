@@ -63,7 +63,7 @@ body[data-s=quiz] .temple{max-width:330px}
       <button id="homeBtn" aria-label="Go to start">⌂</button>
     </div>
   </div>
-  <svg class="temple" id="temple" viewBox="0 0 400 322" role="img" aria-label="A drawing of the Nairobi Kenya Temple, built one part for each answer"></svg>
+  <svg class="temple" id="temple" viewBox="0 12 400 310" role="img" aria-label="A drawing of the Nairobi Kenya Temple, built one part for each answer"></svg>
 </div>
 
 <style>
@@ -134,6 +134,35 @@ body[data-s=quiz] .temple{max-width:330px}
 .fb h3{font-size:1.15rem}.fb.good h3{color:var(--ok)}.fb.bad h3{color:var(--no)}
 blockquote{margin:10px 0;padding:12px 14px;border-left:4px solid var(--gold);background:var(--soft-bg);border-radius:10px;font-style:italic}
 .nextwrap{padding:16px 0 6px}
+/* Quiz fits one screen: temple stays on top, only the white panel can scroll, Next is always visible */
+body[data-s=quiz]{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body[data-s=quiz] .hero{flex:none}
+body[data-s=quiz] .top{padding-top:6px}
+body[data-s=quiz] .temple{height:clamp(130px,23dvh,230px);width:auto;max-width:100%}
+body[data-s=quiz] .sheet{flex:1;min-height:0;overflow-y:auto;min-height:0}
+body[data-s=quiz] footer{display:none}
+body[data-s=quiz] .sheet{margin-top:-6px}
+#quiz.screen{padding-top:16px;padding-bottom:0}
+#quiz .qtop{margin-bottom:6px}#quiz .dots{margin-bottom:10px}
+#quiz .qcard{padding:14px 16px;border-radius:18px}
+#quiz .q{font-size:1.2rem;margin-bottom:10px}
+#quiz .qmeta .chip,#quiz .qmeta .say{padding:6px 12px;min-height:40px}
+#quiz .opts{gap:8px;margin:10px 0}
+#quiz .opt{min-height:54px;padding:8px 14px;font-size:1.02rem;border-radius:16px}
+#quiz .opt span{width:34px;height:34px}
+#quiz.answered .qmeta,#quiz.answered .opts{display:none}
+#quiz.answered .qcard{padding:10px 14px}
+#quiz.answered .q{font-size:.98rem;font-weight:600;color:var(--soft);margin:0}
+.ans{font-weight:600;margin:4px 0 2px}
+.fb a{font-size:.92rem}
+@media (max-height:800px){body[data-s=quiz] .temple{height:clamp(110px,20dvh,150px)}#quiz.answered .qcard{display:none}#quiz .fb blockquote,#quiz .fb p{font-size:.9rem}#quiz .qtop{font-size:.85rem}#quiz .q{font-size:1.08rem}#quiz .opt{min-height:46px;padding:6px 12px;font-size:.96rem}#quiz .opt span{width:30px;height:30px}#quiz .qcard{padding:12px 14px}#quiz .qmeta .chip,#quiz .qmeta .say{min-height:36px;padding:4px 10px;font-size:.85rem}#quiz.screen{padding-top:12px}}
+#quiz:not(.answered) .nextwrap{display:none}
+@media (max-height:660px){body[data-s=quiz] .temple{height:126px}#quiz .fb{padding:10px 12px}#quiz .nextwrap{padding:8px 0 10px}}
+#quiz .fb{padding:12px 14px}
+#quiz .fb h3{font-size:1.02rem;margin-bottom:4px}
+#quiz .fb blockquote{margin:6px 0;padding:8px 12px;font-size:.95rem}
+#quiz .fb p{margin:6px 0;font-size:.95rem}
+#quiz .nextwrap{position:sticky;bottom:0;background:var(--bg);padding:10px 0 14px}
 </style>
 <section id="quiz" class="screen wrap hide">
   <div class="qtop"><span id="qn"></span><span id="qlayer"></span></div>
@@ -209,15 +238,15 @@ const Q = [
    e:"To \"consider\" means to stop and think carefully. Where am I putting my time and money?"},
   {q:"The people earned wages \"to put it into a bag with holes.\" What does this mean?", r:"Haggai 1:6", u:"hag/1",
    o:["Thieves were stealing their money","Their bags were old and cheap","Their work brought little blessing because they put the Lord last"], a:2,
-   v:"Ye have sown much, and bring in little … and he that earneth wages earneth wages to put it into a bag with holes.",
+   v:"He that earneth wages earneth wages to put it into a bag with holes.",
    e:"When we put God last, our effort can feel empty. When we put Him first, He blesses our work."},
   {q:"What did the Lord tell the people when they felt their temple was too small?", r:"Haggai 2:4", u:"hag/2",
    o:["Stop building and rest","Be strong and work, for I am with you","Wait for a richer king"], a:1,
-   v:"Yet now be strong … and be strong, all ye people of the land, saith the LORD, and work: for I am with you, saith the LORD of hosts.",
+   v:"Be strong, all ye people of the land, saith the LORD, and work: for I am with you.",
    e:"The Lord does not ask for a perfect result. He asks us to keep working, and He promises to be with us."},
   {q:"In Zechariah's vision, the high priest's dirty clothes are taken away and he gets clean ones. What does this teach?", r:"Zechariah 3:4", u:"zech/3",
    o:["The Lord can take away our sins","Priests must buy new clothes each year","Clothes are more important than words"], a:0,
-   v:"Take away the filthy garments from him. And unto him he said, Behold, I have caused thine iniquity to pass from thee.",
+   v:"Take away the filthy garments from him … I have caused thine iniquity to pass from thee.",
    e:"Through Jesus Christ, our sins can be taken away, like changing dirty clothes for clean ones."},
   {q:"Fill in the blank: \"Not by might, nor by power, but by my ______, saith the LORD of hosts.\"", r:"Zechariah 4:6", u:"zech/4",
    o:["word","spirit","people"], a:1,
@@ -225,7 +254,7 @@ const Q = [
    e:"The temple would not be finished by strength or money alone, but by the help of the Spirit. The same is true for us."},
   {q:"Zechariah saw the King coming to Jerusalem. How was He travelling?", r:"Zechariah 9:9", u:"zech/9",
    o:["In a golden chariot","On a great war horse","Lowly, riding on a donkey (an ass)"], a:2,
-   v:"Behold, thy King cometh unto thee: he is just, and having salvation; lowly, and riding upon an ass.",
+   v:"Behold, thy King cometh unto thee … lowly, and riding upon an ass.",
    e:"About 500 years later, Jesus rode into Jerusalem on a donkey. This prophecy was about Him."},
   {q:"Where will the words \"HOLINESS UNTO THE LORD\" be written in that day?", r:"Zechariah 14:20", u:"zech/14",
    o:["On the bells of the horses","On the soldiers' swords","Only on the temple doors"], a:0,
@@ -348,6 +377,8 @@ function renderQ(){
   $("opts").innerHTML = q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${"ABC"[i]}</span>${o}</button>`).join("");
   $("fb").classList.add("hide");
   $("nextBtn").classList.add("hide");
+  $("quiz").classList.remove("answered");
+  document.querySelector(".sheet").scrollTop = 0;
 }
 $("opts").addEventListener("click", e=>{
   const b = e.target.closest(".opt"); if(!b || b.disabled) return;
@@ -362,18 +393,19 @@ $("opts").addEventListener("click", e=>{
   $("dots").children[idx].className = ok ? "r" : "w";
   const fb = $("fb");
   fb.className = "fb " + (ok?"good":"bad");
-  fb.innerHTML = `<h3>${ok?"✓ Correct! The "+PART_NAMES[idx].toLowerCase()+" shine with light.":"Not quite. The right answer is "+"ABC"[q.a]+". The "+PART_NAMES[idx].toLowerCase()+" are still built."}</h3>
-    <blockquote>"${q.v}" <br><b>— ${q.r}</b></blockquote>
-    <p>${q.e}</p>
-    <a href="${GL+q.u}?lang=eng" target="_blank" rel="noopener">Read the whole chapter →</a>`;
+  fb.innerHTML = `<h3>${ok?"✓ Correct! This part of the temple shines.":"✗ Not quite. This part is built in plain stone."}</h3>
+    <p class="ans">Right answer: ${"ABC"[q.a]}. ${q.o[q.a]}</p>
+    <blockquote>"${q.v}" <b>— ${q.r}</b></blockquote>
+    <p>${q.e} <a href="${GL+q.u}?lang=eng" target="_blank" rel="noopener">Read the chapter →</a></p>`;
   $("nextBtn").textContent = idx===Q.length-1 ? "See my temple →" : "Next →";
   $("nextBtn").classList.remove("hide");
   drawTemple(false);
-  $("nextBtn").scrollIntoView({behavior:"smooth",block:"nearest"});
+  $("quiz").classList.add("answered");
+  document.querySelector(".sheet").scrollTop = 0;
 });
 $("nextBtn").addEventListener("click", ()=>{
   idx++;
-  if(idx<Q.length){renderQ();window.scrollTo({top:0})} else finish();
+  if(idx<Q.length){renderQ()} else finish();
 });
 $("sayQ").addEventListener("click", ()=>{const q=Q[idx];speak(q.q+" "+q.o.map((o,i)=>"ABC"[i]+". "+o).join(". "))});
 if(!canSpeak) $("sayQ").classList.add("hide");
