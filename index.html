@@ -22,7 +22,7 @@
    PICTURE: the temple at dusk, lit limestone under a deep blue sky, built layer by layer up to the spire
    COLOUR and TYPE: Church teal-blue and white for the app, dusk blues for the sky; Lexend, large and readable
    LAYOUT: sky picture on top, a white sheet below with one question at a time */
-:root{color-scheme:dark;--bg:light-dark(#ffffff,#10181d);--soft-bg:light-dark(#f2f6f8,#172229);--ink:light-dark(#212225,#eef2f4);--soft:light-dark(#53585e,#a9b6bd);--sky:light-dark(#006184,#3aa7c9);--sky2:light-dark(#e3eff4,#12303b);--gold:#c89216;--ok:light-dark(#1d7a3c,#5fd38a);--no:light-dark(#b3261e,#ff8a80);--card:light-dark(#ffffff,#18242b);--line:light-dark(#d9e2e6,#2a3a43)}
+:root{color-scheme:dark;--bg:#10181d;--soft-bg:#172229;--ink:#eef2f4;--soft:#a9b6bd;--sky:#3aa7c9;--sky2:#12303b;--gold:#c89216;--ok:#5fd38a;--no:#ff8a80;--card:#18242b;--line:#2a3a43}
 :root[data-theme]{color-scheme:dark} /* always the dark look, on every device */
 *{box-sizing:border-box;min-width:0}
 html{font-size:17px}html.big{font-size:21px}
@@ -33,7 +33,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .wrap{max-width:640px;margin:0 auto;padding-left:20px;padding-right:20px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border:0;border-radius:16px;padding:14px 18px;font-size:1.1rem;font-weight:600;text-decoration:none;transition:transform .1s}
 .btn:active{transform:scale(.98)}
-.main{background:var(--sky);color:#fff;box-shadow:0 6px 16px light-dark(rgba(0,97,132,.28),rgba(0,0,0,.4))}
+.main{background:var(--sky);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.4)}
 .alt{background:var(--soft-bg);color:var(--ink);border:2px solid var(--line)}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -125,8 +125,8 @@ body[data-s=quiz] .temple{max-width:330px}
 .opt:not(:disabled):hover{border-color:var(--sky)}
 .opt:not(:disabled):active{transform:scale(.98)}
 .opt span{flex:none;width:40px;height:40px;border-radius:50%;background:var(--sky2);color:var(--sky);display:grid;place-items:center;font-weight:700}
-.opt.right{border-color:var(--ok);background:light-dark(#e8f5ec,#173a25)}.opt.right span{background:var(--ok);color:#fff}
-.opt.wrong{border-color:var(--no);background:light-dark(#fcebe9,#3d1c1a)}.opt.wrong span{background:var(--no);color:#fff}
+.opt.right{border-color:var(--ok);background:#173a25}.opt.right span{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--no);background:#3d1c1a}.opt.wrong span{background:var(--no);color:#fff}
 .opt.dim{opacity:.45}.opt:disabled{cursor:default}
 @keyframes up{from{opacity:0;transform:translateY(10px)}}
 .fb{border-radius:18px;padding:18px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--sky);animation:up .3s;box-shadow:0 4px 14px rgba(0,50,70,.08)}
@@ -178,7 +178,7 @@ body[data-s=quiz] .sheet{margin-top:-6px}
 
 <style>
 .scorebox{display:flex;align-items:center;gap:18px;background:var(--soft-bg);border-radius:20px;padding:18px;margin:6px 0 14px}
-.score{font-size:clamp(2.6rem,10vw,3.4rem);font-weight:700;color:var(--sky);line-height:1;white-space:nowrap}
+.score{flex:none;font-size:clamp(2.6rem,10vw,3.4rem);font-weight:700;color:var(--sky);line-height:1;white-space:nowrap}
 .think{background:var(--sky2);border-radius:18px;padding:16px 18px;margin:16px 0}
 .miss ul{padding-left:1.2em}.miss a{font-weight:600}
 </style>
@@ -202,6 +202,15 @@ body[data-s=quiz] .sheet{margin-top:-6px}
 <script>
 {
 const SHARE_URL = "https://geek-ke.github.io/cfm-quiz/";
+/* Anonymous counts with GoatCounter (free, no cookies, no names stored).
+   Put your GoatCounter code here, e.g. "cfm-quiz" for https://cfm-quiz.goatcounter.com */
+const GC_CODE = "geekke-cfm";
+if(GC_CODE && location.hostname.endsWith("github.io")){
+  const s=document.createElement("script");
+  s.async=true; s.dataset.goatcounter="https://"+GC_CODE+".goatcounter.com/count"; s.src="https://gc.zgo.at/count.js";
+  document.head.appendChild(s);
+}
+function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true})}catch(e){}}
 const GL = "https://www.churchofjesuschrist.org/study/scriptures/ot/";
 
 const parts = [
@@ -424,16 +433,18 @@ function finish(){
   $("miss").innerHTML = missed.length ? `<b>Read the verses you missed:</b><ul>${missed.map(q=>`<li><a href="${GL+q.u}?lang=eng" target="_blank" rel="noopener">${q.r}</a></li>`).join("")}</ul>` : "";
   const msg = `I scored ${n}/${Q.length} and built the Nairobi temple in this week's Come, Follow Me quiz (Haggai & Zechariah)! 🏛️ Can you beat me? No login needed: ${link()}`;
   $("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+  track("quiz-completed"); track("score-"+n+"-of-8");
   show("end");
 }
 
-function start(){idx=0;results=[];lastBuilt=-1;drawTemple(false);renderQ();show("quiz")}
+function start(){track("quiz-started");idx=0;results=[];lastBuilt=-1;drawTemple(false);renderQ();show("quiz")}
 $("playBtn").addEventListener("click", start);
 $("playBtn2").addEventListener("click", start);
 $("againBtn").addEventListener("click", start);
-$("readBtn").addEventListener("click", ()=>show("read"));
+$("readBtn").addEventListener("click", ()=>{track("read-summary");show("read")});
 $("readBtn2").addEventListener("click", ()=>show("read"));
 $("homeBtn").addEventListener("click", ()=>{results=Array(8).fill(true);drawTemple(false);results=[];show("start")});
+$("waBtn").addEventListener("click", ()=>track("shared-whatsapp"));
 $("copyBtn").addEventListener("click", async ()=>{
   try{await navigator.clipboard.writeText(link());$("copyBtn").textContent="✓ Link copied"}catch(e){$("copyBtn").textContent=link()}
 });
