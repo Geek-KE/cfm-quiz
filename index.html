@@ -49,7 +49,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 @media(max-width:420px){.dt{display:none}}
 .tools button{min-width:48px;min-height:44px;border-radius:12px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);color:#fff;font-weight:700}
 .temple{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;transition:max-width .35s}
-body[data-s=quiz] .temple{max-width:330px}
+
 .lay{transition:opacity .5s}
 .ub *{fill:none!important}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}}
@@ -138,7 +138,7 @@ blockquote{margin:10px 0;padding:12px 14px;border-left:4px solid var(--gold);bac
 body[data-s=quiz]{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
 body[data-s=quiz] .hero{flex:none}
 body[data-s=quiz] .top{padding-top:6px}
-body[data-s=quiz] .temple{height:clamp(130px,23dvh,230px);width:auto;max-width:100%}
+
 body[data-s=quiz] .sheet{flex:1;min-height:0;overflow-y:auto;min-height:0}
 body[data-s=quiz] footer{display:none}
 body[data-s=quiz] .sheet{margin-top:-6px}
@@ -155,17 +155,16 @@ body[data-s=quiz] .sheet{margin-top:-6px}
 #quiz.answered .q{font-size:.98rem;font-weight:600;color:var(--soft);margin:0}
 .ans{font-weight:600;margin:4px 0 2px}
 .fb a{font-size:.92rem}
-@media (max-height:800px){body[data-s=quiz] .temple{height:clamp(110px,20dvh,150px)}#quiz.answered .qcard{display:none}#quiz .fb blockquote,#quiz .fb p{font-size:.9rem}#quiz .qtop{font-size:.85rem}#quiz .q{font-size:1.08rem}#quiz .opt{min-height:46px;padding:6px 12px;font-size:.96rem}#quiz .opt span{width:30px;height:30px}#quiz .qcard{padding:12px 14px}#quiz .qmeta .chip,#quiz .qmeta .say{min-height:36px;padding:4px 10px;font-size:.85rem}#quiz.screen{padding-top:12px}}
+@media (max-height:800px){#quiz.answered .qcard{display:none}#quiz .fb blockquote,#quiz .fb p{font-size:.9rem}#quiz .qtop{font-size:.85rem}#quiz .q{font-size:1.08rem}#quiz .opt{min-height:46px;padding:6px 12px;font-size:.96rem}#quiz .opt span{width:30px;height:30px}#quiz .qcard{padding:12px 14px}#quiz .qmeta .chip,#quiz .qmeta .say{min-height:36px;padding:4px 10px;font-size:.85rem}#quiz.screen{padding-top:12px}}
 #quiz:not(.answered) .nextwrap{display:none}
-/* fill the screen: answers spread down to just above the browser bar (taller phones only) */
-@media (min-height:700px){
-body[data-s=quiz] .sheet{display:flex;flex-direction:column}
-body[data-s=quiz] #quiz.screen{flex:1 0 auto;display:flex;flex-direction:column;width:100%}
+/* answers stay together with even spacing; the temple grows to use any spare space */
+body[data-s=quiz] .hero{flex:1 1 auto;min-height:170px;display:flex;flex-direction:column}
+body[data-s=quiz] .hero .temple{flex:1 1 0;min-height:0;height:auto;width:100%;max-width:none}
+body[data-s=quiz] .sheet{flex:0 1 auto}
 #quiz:not(.answered){padding-bottom:16px}
-#quiz:not(.answered) .opts{flex:1;display:flex;flex-direction:column;justify-content:space-between;margin:16px 0 0}
-#quiz:not(.answered) .opt{flex:none;min-height:clamp(58px,9.5dvh,84px)}}
-@media (min-height:801px){#quiz .q{font-size:1.3rem}#quiz .opt{font-size:1.12rem;min-height:60px}#quiz .opt span{width:38px;height:38px}#quiz .qtop{font-size:1rem}}
-@media (max-height:660px){body[data-s=quiz] .temple{height:126px}#quiz .fb{padding:10px 12px}#quiz .nextwrap{padding:8px 0 10px}}
+#quiz .opts{gap:10px}
+@media (min-height:801px){#quiz .q{font-size:1.3rem}#quiz .opt{font-size:1.12rem;min-height:62px}#quiz .opt span{width:38px;height:38px}#quiz .qtop{font-size:1rem}}
+@media (max-height:660px){#quiz .fb{padding:10px 12px}#quiz .nextwrap{padding:8px 0 10px}}
 #quiz .fb{padding:12px 14px}
 #quiz .fb h3{font-size:1.02rem;margin-bottom:4px}
 #quiz .fb blockquote{margin:6px 0;padding:8px 12px;font-size:.95rem}
