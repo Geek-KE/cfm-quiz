@@ -4,30 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Build the Lord's House</title>
-<meta name="claude:search" content="A friendly scripture quiz game for this week's Come, Follow Me lesson on Haggai and Zechariah. Each answer adds a layer to a drawn temple until it is complete. It includes a short, simple reading guide with links to each chapter, big buttons, a read-aloud option and a WhatsApp share button. Similar to a Bible trivia game or a Sunday school quiz.">
+<meta name="claude:search" content="A friendly scripture quiz game for this week's Come, Follow Me lesson on Haggai and Zechariah. Each answer adds a layer to a drawing of the Nairobi Kenya Temple at dusk until the spire is complete. It includes a short reading guide with chapter links, big buttons, read-aloud and a WhatsApp share button. Similar to a Bible trivia game or Sunday school quiz.">
 <meta property="og:title" content="Build the Lord's House – Come, Follow Me Quiz">
-<meta property="og:description" content="8 quick questions on Haggai & Zechariah. No login, no download. About 3 minutes.">
+<meta property="og:description" content="8 quick questions on Haggai & Zechariah. Build the Nairobi temple as you answer. No login, no download.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://geek-ke.github.io/cfm-quiz/">
+<meta property="og:image" content="https://geek-ke.github.io/cfm-quiz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, kind, plain words, for all ages including older members
-   IDEA: Haggai's call to rebuild the temple — every answer lays a layer of stone
-   PICTURE: a temple drawn in SVG that grows as you answer, topped with "Holiness to the Lord"
-   COLOUR and TYPE: sky blue ground, limestone stones, gold for right answers; Lexend, large and readable
-   LAYOUT: one column, one question per screen, big tap targets */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a26);--ink:light-dark(#14202c,#eef2f6);--soft:light-dark(#4b5a68,#a9b6c3);--sky:light-dark(#2f6fb0,#1d4f82);--sky2:light-dark(#e7f0fa,#162a3f);--stone:light-dark(#d8ccb4,#8f8470);--gold:#d9a21b;--ok:light-dark(#1f7a3a,#5fd38a);--no:light-dark(#b3261e,#ff8a80);--card:light-dark(#f4f7fb,#172433);--line:light-dark(#d5dee8,#2a3b4d)}
+   IDEA: Haggai's call to rebuild the temple — every answer lays one part of the Nairobi Kenya Temple
+   PICTURE: the temple at dusk, lit limestone under a deep blue sky, built layer by layer up to the spire
+   COLOUR and TYPE: Church teal-blue and white for the app, dusk blues for the sky; Lexend, large and readable
+   LAYOUT: sky picture on top, a white sheet below with one question at a time */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10181d);--soft-bg:light-dark(#f2f6f8,#172229);--ink:light-dark(#212225,#eef2f4);--soft:light-dark(#53585e,#a9b6bd);--sky:light-dark(#006184,#3aa7c9);--sky2:light-dark(#e3eff4,#12303b);--gold:#c89216;--ok:light-dark(#1d7a3c,#5fd38a);--no:light-dark(#b3261e,#ff8a80);--card:light-dark(#ffffff,#18242b);--line:light-dark(#d9e2e6,#2a3a43)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{font-size:17px}html.big{font-size:21px}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .5em}
-a{color:var(--sky)}
-button{font:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .45em}
+a{color:var(--sky)}button{font:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.wrap{max-width:680px;margin:0 auto;padding:0 18px}
-.btn{display:block;width:100%;min-height:58px;border:0;border-radius:14px;padding:14px 18px;font-size:1.1rem;font-weight:600;text-align:center;text-decoration:none}
-.main{background:var(--sky);color:#fff}.alt{background:var(--sky2);color:var(--ink);border:2px solid var(--line)}
+.wrap{max-width:640px;margin:0 auto;padding-left:20px;padding-right:20px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border:0;border-radius:16px;padding:14px 18px;font-size:1.1rem;font-weight:600;text-decoration:none;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.main{background:var(--sky);color:#fff;box-shadow:0 6px 16px light-dark(rgba(0,97,132,.28),rgba(0,0,0,.4))}
+.alt{background:var(--soft-bg);color:var(--ink);border:2px solid var(--line)}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -35,38 +40,51 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <body>
 
 <style>
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px;max-width:680px;margin:0 auto}
-.top b{font-size:.9rem;color:var(--soft);font-weight:600}
+.hero{background:linear-gradient(#1b2a57 0%,#33478a 40%,#7d84c2 75%,#cdb9d6 100%);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px max(20px,calc(50% - 300px)) 0}
+.top b{font-size:.92rem;font-weight:600;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tools{display:flex;gap:8px}
-.tools button{min-width:48px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+@media(max-width:420px){.dt{display:none}}
+.tools button{min-width:48px;min-height:44px;border-radius:12px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);color:#fff;font-weight:700}
+.temple{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;transition:max-width .35s}
+body[data-s=quiz] .temple{max-width:330px}
+.lay{transition:opacity .5s}
+.ub *{fill:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.new{animation:rise .6s ease-out}
 </style>
-<div class="top">
-  <b>Come, Follow Me · Dec 7–13</b>
-  <div class="tools">
-    <button id="bigBtn" aria-label="Make text bigger">A+</button>
-    <button id="homeBtn" aria-label="Go to start">⌂</button>
+<div class="hero">
+  <div class="top">
+    <b>Come, Follow Me<span class="dt"> · Dec 7–13</span></b>
+    <div class="tools">
+      <button id="bigBtn" aria-label="Make text bigger">A+</button>
+      <button id="homeBtn" aria-label="Go to start">⌂</button>
+    </div>
   </div>
+  <svg class="temple" id="temple" viewBox="0 0 400 322" role="img" aria-label="A drawing of the Nairobi Kenya Temple, built one part for each answer"></svg>
 </div>
 
 <style>
-.sky{background:linear-gradient(var(--sky),light-dark(#6aa4dc,#2c6699));padding:18px 0 0}
-.temple{display:block;width:100%;max-width:360px;height:auto;margin:0 auto}
-.lay{transition:fill .5s,opacity .5s}
-.ground{background:light-dark(#7d9b4a,#41582a);height:14px}
+.sheet{background:var(--bg);border-radius:26px 26px 0 0;margin-top:-12px;position:relative;min-height:50vh}
+.screen{padding-top:26px;padding-bottom:36px}
+.lead{font-size:1.08rem;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips span{font-size:.88rem;font-weight:600;background:var(--sky2);color:var(--sky);border-radius:99px;padding:6px 12px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+.steps div{background:var(--soft-bg);border-radius:16px;padding:12px;text-align:center;font-size:.9rem;line-height:1.35}
+.steps b{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;background:var(--sky);color:#fff}
+.stack{display:grid;gap:12px;margin-top:16px}
 </style>
-<div class="sky"><svg class="temple" id="temple" viewBox="0 0 300 230" role="img" aria-label="A temple that is built one layer for each answer"></svg></div>
-<div class="ground"></div>
-
-<style>
-.screen{padding:26px 0 40px}
-.lead{font-size:1.1rem;color:var(--soft)}
-.safe{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0;font-size:.95rem}
-.stack{display:grid;gap:12px;margin-top:18px}
-</style>
+<main class="sheet">
 <section id="start" class="screen wrap">
   <h1>Build the Lord's House</h1>
-  <p class="lead">In Haggai, the people stopped building the temple. The Lord told them: <b>"Consider your ways."</b> Answer 8 short questions. Each answer adds a layer to the temple.</p>
-  <div class="safe">✓ No login &nbsp; ✓ No download &nbsp; ✓ No personal details<br>About 3 minutes. Read first, or play first, it's up to you.</div>
+  <p class="lead">In Haggai, the people stopped building the temple. The Lord said: <b>"Consider your ways."</b> Answer 8 short questions and build the Nairobi temple, one part at a time.</p>
+  <div class="chips"><span>✓ No login</span><span>✓ No download</span><span>✓ No personal details</span><span>⏱ About 3 minutes</span></div>
+  <div class="steps">
+    <div><b>1</b>Read the short summary (optional)</div>
+    <div><b>2</b>Answer 8 questions</div>
+    <div><b>3</b>Finish the temple</div>
+  </div>
   <div class="stack">
     <button class="btn main" id="playBtn">▶ Start the quiz</button>
     <button class="btn alt" id="readBtn">📖 Read a 5-minute summary first</button>
@@ -74,16 +92,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 </section>
 
 <style>
-.part{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.part{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 3px 12px rgba(0,50,70,.06)}
 .part h3{font-size:1.2rem}
-.ref{display:inline-block;font-size:.85rem;font-weight:600;color:var(--sky);background:var(--sky2);border-radius:8px;padding:2px 10px;margin-bottom:8px}
-.part ul{padding-left:1.2em;margin:.4em 0}
-.part li{margin:.3em 0}
+.ref{display:inline-block;font-size:.85rem;font-weight:600;color:var(--sky);background:var(--sky2);border-radius:99px;padding:3px 12px;margin-bottom:8px}
+.part ul{padding-left:1.2em;margin:.4em 0}.part li{margin:.35em 0}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
 .row a{font-weight:600}
 .done{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600}
 .done input{width:24px;height:24px;accent-color:var(--ok)}
-.say{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;font-weight:600}
+.say{min-height:44px;border-radius:99px;border:2px solid var(--sky);background:transparent;color:var(--sky);padding:6px 14px;font-weight:600}
 </style>
 <section id="read" class="screen wrap hide">
   <h2>This week in 5 short parts</h2>
@@ -93,41 +110,51 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 </section>
 
 <style>
-.prog{height:12px;background:var(--sky2);border-radius:99px;overflow:hidden;margin-bottom:10px}
-.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
-.qn{font-size:.95rem;color:var(--soft);font-weight:600}
-.q{font-size:1.35rem;font-weight:600;margin:6px 0 4px}
+.qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.92rem;font-weight:600;color:var(--soft)}
+.dots{display:flex;gap:6px;margin-bottom:16px}
+.dots i{flex:1;height:8px;border-radius:99px;background:var(--line);transition:background .3s}
+.dots i.r{background:var(--ok)}.dots i.w{background:#b9b2a6}.dots i.c{background:var(--sky)}
+.qcard{background:var(--soft-bg);border-radius:20px;padding:20px}
+.q{font-size:1.4rem;font-weight:700;margin:0 0 14px;line-height:1.3}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font-size:.88rem;font-weight:600;color:var(--sky);background:var(--bg);border-radius:99px;padding:9px 14px}
 .opts{display:grid;gap:12px;margin:18px 0}
-.opt{min-height:64px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink);padding:12px 16px;font-size:1.08rem;text-align:left;display:flex;gap:12px;align-items:center}
-.opt span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sky2);display:grid;place-items:center;font-weight:700}
-.opt.right{border-color:var(--ok);background:light-dark(#e6f4ea,#173a25)}
-.opt.wrong{border-color:var(--no);background:light-dark(#fbe9e7,#3d1c1a)}
-.opt:disabled{cursor:default}
-.fb{border-radius:16px;padding:16px 18px;border:3px solid var(--line);background:var(--card)}
-.fb h3{font-size:1.2rem}
-.fb.good h3{color:var(--ok)}.fb.bad h3{color:var(--no)}
-blockquote{margin:10px 0;padding:10px 14px;border-left:5px solid var(--gold);background:var(--bg);border-radius:6px;font-style:italic}
+.opt{min-height:68px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:12px 16px;font-size:1.08rem;text-align:left;display:flex;gap:14px;align-items:center;box-shadow:0 2px 6px rgba(0,40,60,.06);transition:border-color .2s,transform .1s,opacity .2s,background .2s}
+.opt:not(:disabled):hover{border-color:var(--sky)}
+.opt:not(:disabled):active{transform:scale(.98)}
+.opt span{flex:none;width:40px;height:40px;border-radius:50%;background:var(--sky2);color:var(--sky);display:grid;place-items:center;font-weight:700}
+.opt.right{border-color:var(--ok);background:light-dark(#e8f5ec,#173a25)}.opt.right span{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--no);background:light-dark(#fcebe9,#3d1c1a)}.opt.wrong span{background:var(--no);color:#fff}
+.opt.dim{opacity:.45}.opt:disabled{cursor:default}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.fb{border-radius:18px;padding:18px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--sky);animation:up .3s;box-shadow:0 4px 14px rgba(0,50,70,.08)}
+.fb.good{border-top-color:var(--ok)}.fb.bad{border-top-color:var(--no)}
+.fb h3{font-size:1.15rem}.fb.good h3{color:var(--ok)}.fb.bad h3{color:var(--no)}
+blockquote{margin:10px 0;padding:12px 14px;border-left:4px solid var(--gold);background:var(--soft-bg);border-radius:10px;font-style:italic}
+.nextwrap{padding:16px 0 6px}
 </style>
 <section id="quiz" class="screen wrap hide">
-  <div class="prog"><i id="bar"></i></div>
-  <div class="qn" id="qn"></div>
-  <div class="q" id="qtext"></div>
-  <div class="row"><button class="say" id="sayQ">🔊 Listen</button><span class="qn" id="qref"></span></div>
+  <div class="qtop"><span id="qn"></span><span id="qlayer"></span></div>
+  <div class="dots" id="dots"></div>
+  <div class="qcard">
+    <div class="q" id="qtext"></div>
+    <div class="qmeta"><span class="chip" id="qref"></span><button class="say" id="sayQ">🔊 Listen</button></div>
+  </div>
   <div class="opts" id="opts"></div>
   <div class="fb hide" id="fb"></div>
-  <div class="stack"><button class="btn main hide" id="nextBtn">Next →</button></div>
+  <div class="nextwrap"><button class="btn main hide" id="nextBtn">Next →</button></div>
 </section>
 
 <style>
-.score{font-size:clamp(2.6rem,10vw,3.6rem);font-weight:700;color:var(--gold);line-height:1}
-.think{background:var(--sky2);border-radius:16px;padding:16px 18px;margin:18px 0}
-.miss a{font-weight:600}
+.scorebox{display:flex;align-items:center;gap:18px;background:var(--soft-bg);border-radius:20px;padding:18px;margin:6px 0 14px}
+.score{font-size:clamp(2.6rem,10vw,3.4rem);font-weight:700;color:var(--sky);line-height:1;white-space:nowrap}
+.think{background:var(--sky2);border-radius:18px;padding:16px 18px;margin:16px 0}
+.miss ul{padding-left:1.2em}.miss a{font-weight:600}
 </style>
 <section id="end" class="screen wrap hide">
   <h2 id="endTitle">The temple is built!</h2>
-  <div class="score" id="score"></div>
-  <p class="lead" id="endMsg"></p>
-  <div class="think"><b>Think about this before Sunday:</b><br>Zechariah 14:20 says even the bells on horses will say "Holiness to the Lord." What everyday thing in your life (your phone, your work, your kitchen) could you make holy this week?</div>
+  <div class="scorebox"><div class="score" id="score"></div><p class="lead" id="endMsg" style="margin:0"></p></div>
+  <div class="think"><b>Think about this before Sunday:</b><br>Zechariah 14:20 says even the bells on horses will say "Holiness unto the Lord." What everyday thing in your life (your phone, your work, your kitchen) could you make holy this week?</div>
   <div id="miss" class="miss"></div>
   <div class="stack">
     <a class="btn main" id="waBtn" href="#" target="_blank" rel="noopener">Share my score on WhatsApp</a>
@@ -137,14 +164,12 @@ blockquote{margin:10px 0;padding:10px 14px;border-left:5px solid var(--gold);bac
   </div>
 </section>
 
-<style>
-footer{padding:20px 18px 34px;text-align:center;font-size:.85rem;color:var(--soft)}
-</style>
-<footer class="wrap">Scriptures quoted from the King James Version. Study the full lesson in the <a href="https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/50?lang=eng" target="_blank" rel="noopener">Come, Follow Me manual</a>.</footer>
+<style>footer{padding:8px 18px 34px;text-align:center;font-size:.85rem;color:var(--soft)}</style>
+<footer class="wrap">Scriptures from the King James Version. Temple drawing based on the Nairobi Kenya Temple. Study the full lesson in the <a href="https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/50?lang=eng" target="_blank" rel="noopener">Come, Follow Me manual</a>.</footer>
+</main>
 
 <script>
 {
-/* Put your final link here once it is on GitHub Pages, e.g. "https://geek-ke.github.io/cfm-quiz/" */
 const SHARE_URL = "https://geek-ke.github.io/cfm-quiz/";
 const GL = "https://www.churchofjesuschrist.org/study/scriptures/ot/";
 
@@ -208,42 +233,83 @@ const Q = [
 
 const $ = id => document.getElementById(id);
 const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let idx = 0, results = [];
+let idx = 0, results = [], lastBuilt = -1;
 let readDone = store.get("cfm50read") || [];
 
-/* temple: 8 layers, bottom to top */
+/* ---------- Nairobi Kenya Temple, front view ----------
+   Proportions traced from front photos: long flat-roofed wings with 4 windows each side,
+   a stepped central entrance block with the inscription and arched door,
+   a slim tower with one tall arched window, two cap tiers, and a tall needle spire. */
+const LIT = "#f4ecdc", DIM = "#bdb5a7", SHADE = "#ddd1bb", WIN = "#f6d98a", WINF = "#a98f55", TGL = "#cfe9cf";
+const PART_NAMES = ["Steps","Side walls","Roof line","Entrance","Tower base","Tower","Tower cap","Spire"];
+const winX = [38.6,74.6,110,144.5,246.5,281.6,316.4,352.1];
 const LAYERS = [
-  '<rect x="40" y="200" width="220" height="16" rx="2"/>',
-  '<rect x="55" y="180" width="190" height="20"/>',
-  '<rect x="55" y="158" width="190" height="22"/>',
-  '<path d="M55 136h190v22H55z M140 158v-14a10 10 0 0 1 20 0v14z" fill-rule="evenodd"/>',
-  '<rect x="55" y="114" width="190" height="22"/>',
-  '<path d="M45 114 150 66 255 114z"/>',
-  '<rect x="128" y="34" width="44" height="32"/><path d="M128 34 150 14 172 34z"/>',
-  '<rect x="148" y="0" width="4" height="14"/><circle cx="150" cy="2" r="4"/>'
+  { s:`<rect x="12" y="286" width="376" height="4"/><rect x="126" y="290" width="148" height="4"/><rect x="120" y="294" width="160" height="4"/><rect x="114" y="298" width="172" height="4"/>`, d:"" },
+  { s:`<rect x="14" y="248" width="145.5" height="38"/><rect x="240.5" y="248" width="145.5" height="38"/>`,
+    d: winX.map(x=>`<rect x="${x}" y="262" width="9.6" height="23" fill="${WIN}" stroke="${WINF}" stroke-width=".7"/><path d="M${x+4.8} 262v23M${x} 270h9.6M${x} 277.5h9.6" stroke="${WINF}" stroke-width=".5"/><rect x="${x-.5}" y="254" width="10.6" height="6" fill="${SHADE}"/><circle cx="${x+4.8}" cy="257" r="2.1" fill="none" stroke="#b9a684" stroke-width=".6"/>`).join("") },
+  { s:`<rect x="12" y="232" width="149" height="6"/><rect x="239" y="232" width="149" height="6"/><rect x="14" y="238" width="145.5" height="10"/><rect x="240.5" y="238" width="145.5" height="10"/>`,
+    d:`<rect x="14" y="240" width="145.5" height="6" fill="url(#frz)"/><rect x="240.5" y="240" width="145.5" height="6" fill="url(#frz)"/><path d="M14 248h145.5M240.5 248h145.5" stroke="#b9a684" stroke-width=".6"/>` },
+  { s:`<rect x="159.5" y="214" width="81" height="72"/><rect x="166" y="206" width="68" height="8"/>`,
+    d:`<rect x="181" y="221" width="38" height="65" fill="${SHADE}"/><rect x="183" y="223" width="34" height="63" fill="url(#frz)"/>
+       <rect x="185" y="226.5" width="30" height="10.5" fill="${LIT}" stroke="#c4b496" stroke-width=".5"/>
+       <text x="200" y="231.3" text-anchor="middle" font-size="2.5" textLength="25" lengthAdjust="spacingAndGlyphs" font-family="Georgia,serif" fill="#3c3a36">HOLINESS TO THE LORD</text>
+       <text x="200" y="234.9" text-anchor="middle" font-size="2.5" textLength="25" lengthAdjust="spacingAndGlyphs" font-family="Georgia,serif" fill="#3c3a36">THE HOUSE OF THE LORD</text>
+       <path d="M187.5 286v-33a12.5 12.5 0 0 1 25 0v33z" fill="${LIT}" stroke="#c4b496" stroke-width=".6"/>
+       <path d="M191.6 286v-32a8.4 8.4 0 0 1 16.8 0v32z" fill="#e9c66f" stroke="#8a7343" stroke-width=".8"/>
+       <circle cx="200" cy="253" r="5" fill="#bfe6dc" stroke="#8a7343" stroke-width=".7"/>
+       <path d="M200 248.6v8.8M195.6 253h8.8M196.9 249.9l6.2 6.2M203.1 249.9l-6.2 6.2" stroke="#3f9e9a" stroke-width=".9"/>
+       <path d="M191.6 262h16.8M200 262v24M191.6 271h16.8M191.6 279h16.8" stroke="#8a7343" stroke-width=".6"/>` },
+  { s:`<rect x="168.5" y="182" width="63" height="24"/><rect x="165.5" y="179" width="69" height="4"/>`, d:"" },
+  { s:`<rect x="184.4" y="125" width="31.2" height="54"/>`,
+    d:`<path d="M195.5 175v-38.5a4.5 4.5 0 0 1 9 0v38.5z" fill="${TGL}" stroke="${WINF}" stroke-width=".6"/>
+       <circle cx="200" cy="136.6" r="3.2" fill="#8fd3c4" stroke="${WINF}" stroke-width=".5"/>
+       ${[145,153,161,168].map(y=>`<path d="M195.5 ${y}h9" stroke="${WINF}" stroke-width=".5"/>`).join("")}` },
+  { s:`<rect x="182" y="120" width="36" height="5"/><rect x="186.5" y="114" width="27" height="6"/>`,
+    d:`<rect x="190.5" y="108" width="19" height="6" fill="#8f9893" stroke="none"/>` },
+  { s:`<path d="M194.6 108 200 20 205.4 108z"/>`,
+    d:`<path d="M200 20 205.4 108H200z" fill="${SHADE}" stroke="none"/>` }
 ];
+
+function palm(x,h,flip){
+  const t = 297-h, f = flip?-1:1;
+  return `<ellipse cx="${x}" cy="297.5" rx="6" ry="1.8" fill="#1d2a24" opacity=".6"/><path d="M${x} 297.5 Q${x+3*f} ${297-h/2} ${x+1*f} ${t}" stroke="#1d2a24" stroke-width="2.4" fill="none"/>
+  <g stroke="#1d2a24" stroke-width="1.8" fill="none" stroke-linecap="round">
+   <path d="M${x+f} ${t} q-12 -3 -19 7"/><path d="M${x+f} ${t} q12 -4 19 6"/><path d="M${x+f} ${t} q-6 -9 -15 -7"/>
+   <path d="M${x+f} ${t} q7 -9 15 -6"/><path d="M${x+f} ${t} q-2 -10 2 -14"/><path d="M${x+f} ${t} q-10 2 -14 12"/><path d="M${x+f} ${t} q10 2 13 12"/></g>`;
+}
+
 function drawTemple(done){
-  const s = $("temple");
-  let h = LAYERS.map((p,i)=>{
+  const perfect = done && results.length===LAYERS.length && results.every(Boolean);
+  let h = `<defs>
+    <pattern id="blk" width="14" height="7" patternUnits="userSpaceOnUse"><path d="M0 7H14M0 3.5H14M4 0V3.5M11 3.5V7" stroke="rgba(120,100,70,.22)" stroke-width=".4" fill="none"/></pattern>
+    <pattern id="frz" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".7" fill="rgba(150,125,85,.35)"/></pattern>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+  </defs>`;
+  h += [[30,30],[80,60],[330,25],[360,70],[120,15],[280,50],[45,110],[372,120]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".9" fill="#fff" opacity=".7"/>`).join("");
+  h += `<path d="M0 290V268q20-14 40-4t40-6 50 8 60-4 60 6 50-8 50 6 50-4V290z" fill="#22352b"/>`;
+  h += LAYERS.map((L,i)=>{
     const st = results[i];
-    const fill = st===undefined ? "none" : (st ? "var(--gold)" : "var(--stone)");
-    const op = st===undefined ? .55 : 1;
-    return `<g class="lay" fill="${fill}" stroke="#fff" stroke-width="1.5" stroke-dasharray="${st===undefined?'4 4':'0'}" opacity="${op}">${p}</g>`;
+    if(st===undefined) return `<g class="lay ub" stroke="#fff" stroke-width="1" stroke-dasharray="3.5 3" opacity=".55">${L.s}${L.d}</g>`;
+    const c = st ? LIT : DIM;
+    return `<g class="lay${i===lastBuilt?' new':''}"><g fill="${c}" stroke="#b9a684" stroke-width=".6">${L.s}</g><g fill="url(#blk)">${L.s}</g><g opacity="${st?1:.6}">${L.d}</g></g>`;
   }).join("");
-  h += '<g stroke="rgba(0,0,0,.18)" stroke-width="1">' + [70,100,130,170,200,230].map(x=>`<line x1="${x}" y1="114" x2="${x}" y2="200"/>`).join("") + '</g>';
-  if(done) h += '<text x="150" y="98" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="11" fill="#14202c">HOLINESS TO THE LORD</text>';
-  s.innerHTML = h;
+  if(perfect) h += `<circle cx="200" cy="22" r="14" fill="url(#glow)"/>`;
+  h += `<rect x="0" y="290" width="400" height="32" fill="#cbbda5"/>
+    <path d="M168 322 180 296h40l12 26z" fill="#4f7a39"/>
+    <path d="M0 302h150l-14 20H0z M400 302H250l14 20h136z" fill="#3c5b2f"/>
+    <rect x="12" y="290" width="102" height="9" fill="#456b34"/><rect x="286" y="290" width="102" height="9" fill="#456b34"/>`;
+  h += [8,22,36,50,64,78,92,106,120,134,266,280,294,308,322,336,350,364,378,392].map((x,i)=>`<circle cx="${x}" cy="${306+(i%2)*4}" r="2.3" fill="${['#e2559b','#f3f0f5','#9a6ad8'][i%3]}"/>`).join("");
+  h += palm(98,80,false) + palm(110,74,true) + palm(290,76,false) + palm(302,82,true);
+  $("temple").innerHTML = h;
 }
 
 function show(id){
   ["start","read","quiz","end"].forEach(x=>$(x).classList.toggle("hide", x!==id));
+  document.body.dataset.s = id;
   window.scrollTo({top:0});
   try{speechSynthesis.cancel()}catch(e){}
 }
-
-function speak(t){
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;u.lang="en";speechSynthesis.speak(u)}catch(e){}
-}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;u.lang="en";speechSynthesis.speak(u)}catch(e){}}
 const canSpeak = "speechSynthesis" in window;
 const strip = h => h.replace(/<[^>]+>/g,"");
 
@@ -272,10 +338,11 @@ $("parts").addEventListener("change", e=>{
 
 function renderQ(){
   const q = Q[idx];
-  $("bar").style.width = (idx/Q.length*100)+"%";
+  $("dots").innerHTML = Q.map((_,i)=>`<i class="${i<idx?(results[i]?'r':'w'):(i===idx?'c':'')}"></i>`).join("");
   $("qn").textContent = `Question ${idx+1} of ${Q.length}`;
+  $("qlayer").textContent = `Building: ${PART_NAMES[idx]}`;
   $("qtext").textContent = q.q;
-  $("qref").textContent = "Hint: " + q.r;
+  $("qref").textContent = "📖 Hint: " + q.r;
   $("opts").innerHTML = q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${"ABC"[i]}</span>${o}</button>`).join("");
   $("fb").classList.add("hide");
   $("nextBtn").classList.add("hide");
@@ -283,18 +350,24 @@ function renderQ(){
 $("opts").addEventListener("click", e=>{
   const b = e.target.closest(".opt"); if(!b || b.disabled) return;
   const q = Q[idx], pick = +b.dataset.i, ok = pick===q.a;
-  results[idx] = ok;
-  [...$("opts").children].forEach((c,i)=>{c.disabled=true;if(i===q.a)c.classList.add("right");else if(i===pick)c.classList.add("wrong")});
+  results[idx] = ok; lastBuilt = idx;
+  [...$("opts").children].forEach((c,i)=>{
+    c.disabled=true;
+    if(i===q.a){c.classList.add("right");c.firstChild.textContent="✓"}
+    else if(i===pick){c.classList.add("wrong");c.firstChild.textContent="✗"}
+    else c.classList.add("dim");
+  });
+  $("dots").children[idx].className = ok ? "r" : "w";
   const fb = $("fb");
   fb.className = "fb " + (ok?"good":"bad");
-  fb.innerHTML = `<h3>${ok?"✓ Correct! A golden stone is added.":"Not quite. The right answer is "+"ABC"[q.a]+"."}</h3>
+  fb.innerHTML = `<h3>${ok?"✓ Correct! The "+PART_NAMES[idx].toLowerCase()+" shine with light.":"Not quite. The right answer is "+"ABC"[q.a]+". The "+PART_NAMES[idx].toLowerCase()+" are still built."}</h3>
     <blockquote>"${q.v}" <br><b>— ${q.r}</b></blockquote>
     <p>${q.e}</p>
     <a href="${GL+q.u}?lang=eng" target="_blank" rel="noopener">Read the whole chapter →</a>`;
   $("nextBtn").textContent = idx===Q.length-1 ? "See my temple →" : "Next →";
   $("nextBtn").classList.remove("hide");
   drawTemple(false);
-  fb.scrollIntoView({behavior:"smooth",block:"nearest"});
+  $("nextBtn").scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 $("nextBtn").addEventListener("click", ()=>{
   idx++;
@@ -306,27 +379,27 @@ if(!canSpeak) $("sayQ").classList.add("hide");
 function link(){return SHARE_URL || location.href.split("#")[0]}
 function finish(){
   const n = results.filter(Boolean).length;
+  lastBuilt = -1;
   drawTemple(true);
-  $("bar").style.width = "100%";
-  $("score").textContent = `${n} / ${Q.length}`;
-  $("endTitle").textContent = n===Q.length ? "Perfect! A golden temple!" : "The temple is built!";
+  $("score").textContent = `${n}/${Q.length}`;
+  $("endTitle").textContent = n===Q.length ? "Perfect! The temple shines!" : "The temple is built!";
   $("endMsg").textContent = n>=6 ? "Wonderful. You know this week's lesson well. Bring your answers to Sunday School!" :
-    n>=3 ? "Good effort! Read the parts below and try again. You will get them." :
+    n>=3 ? "Good effort! Read the verses below and try again. You will get them." :
     "Every builder starts small (Zechariah 4:10). Read the summary and try again.";
   const missed = Q.map((q,i)=>results[i]?null:q).filter(Boolean);
   $("miss").innerHTML = missed.length ? `<b>Read the verses you missed:</b><ul>${missed.map(q=>`<li><a href="${GL+q.u}?lang=eng" target="_blank" rel="noopener">${q.r}</a></li>`).join("")}</ul>` : "";
-  const msg = `I scored ${n}/${Q.length} and built the temple in this week's Come, Follow Me quiz (Haggai & Zechariah)! 🏛️ Can you beat me? No login needed: ${link()}`;
+  const msg = `I scored ${n}/${Q.length} and built the Nairobi temple in this week's Come, Follow Me quiz (Haggai & Zechariah)! 🏛️ Can you beat me? No login needed: ${link()}`;
   $("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(msg);
   show("end");
 }
 
-function start(){idx=0;results=[];drawTemple(false);renderQ();show("quiz")}
+function start(){idx=0;results=[];lastBuilt=-1;drawTemple(false);renderQ();show("quiz")}
 $("playBtn").addEventListener("click", start);
 $("playBtn2").addEventListener("click", start);
 $("againBtn").addEventListener("click", start);
 $("readBtn").addEventListener("click", ()=>show("read"));
 $("readBtn2").addEventListener("click", ()=>show("read"));
-$("homeBtn").addEventListener("click", ()=>{results=[];drawTemple(false);show("start")});
+$("homeBtn").addEventListener("click", ()=>{results=Array(8).fill(true);drawTemple(false);results=[];show("start")});
 $("copyBtn").addEventListener("click", async ()=>{
   try{await navigator.clipboard.writeText(link());$("copyBtn").textContent="✓ Link copied"}catch(e){$("copyBtn").textContent=link()}
 });
@@ -338,7 +411,9 @@ $("bigBtn").addEventListener("click", ()=>{
 if(store.get("cfmBig")){document.documentElement.classList.add("big");$("bigBtn").textContent="A−"}
 
 renderParts();
-drawTemple(false);
+/* the start screen shows the finished temple as a preview of the goal */
+results = Array(8).fill(true); drawTemple(false); results = [];
+document.body.dataset.s = "start";
 }
 </script>
 </body>
